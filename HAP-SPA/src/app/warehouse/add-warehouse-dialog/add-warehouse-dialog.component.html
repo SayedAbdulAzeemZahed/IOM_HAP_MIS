@@ -1,0 +1,36 @@
+<!-- [mat-dialog-close]="data.animal" -->
+<form [formGroup]="WarehouseService.addWarehouseForm" novalidate (ngSubmit)="addWarehouse()">
+  <h1 mat-dialog-title>Add new Warehouse</h1>
+  <div mat-dialog-content>
+      <div fxLayout="column">
+          <mat-form-field class="full-width" fxFlex="0 1 calc(50% - 32px)">
+              <input formControlName="warehouseName" matInput placeholder="Warehouse Name">
+              <mat-error *ngIf="f.warehouseName.hasError('required')">
+                  Warehosue name is <strong>required</strong>
+              </mat-error>
+
+                 </mat-form-field>
+          <mat-form-field class="full-width">
+              <mat-select placeholder="Region" (selectionChange)="RegionChanged($event)" formControlName="region">
+                  <mat-option>---</mat-option>
+                  <mat-option *ngFor="let region of regions" [value]="region.lookupName">
+                      {{region.lookupName }}
+                  </mat-option>
+              </mat-select>
+          </mat-form-field>
+          <mat-form-field class="full-width">
+              <mat-select placeholder="Province" formControlName="province">
+                  <mat-option>---</mat-option>
+                  <mat-option *ngFor="let province of provinces" [value]="province.lookupName">
+                      {{province.lookupName }}
+                  </mat-option>
+              </mat-select>
+          </mat-form-field>
+
+      </div>
+  </div>
+  <div mat-dialog-actions align="end">
+      <button mat-button type="button" (click)="cancelClick()">Cancel</button>
+      <button mat-button mat-raised-button type="submit" color="primary" cdkFocusInitial>Save</button>
+  </div>
+</form>

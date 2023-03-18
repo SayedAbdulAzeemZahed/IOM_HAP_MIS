@@ -1,0 +1,143 @@
+<div class="warehouseContainer">
+    <mat-card class="shipping-card">
+
+        <mat-tab-group>
+            <mat-tab label="Warehouse Management">
+                <mat-card-header fxLayout="row" fxLayoutAlign="space-between">
+                    <div fxFlex="50%" fxLayoutAlign="end center">
+                        <button mat-icon-button mat-raised-button (click)="addWarehouse()" color="primary" title="Add new warehouse" aria-label="Add warehouse">
+                            <mat-icon>house</mat-icon>
+                        </button>
+                    </div>
+                </mat-card-header>
+                <mat-card-content>
+                    <!-- Material table -->
+                    <div fxLayout="row">
+                        <mat-form-field fxFlex="100%">
+                            <mat-label>Filter warehouse</mat-label>
+                            <input matInput [(ngModel)]="searchKey" placeholder="Filter warehouse" autocomplete="off">
+                            <button mat-button matSuffix mat-icon-button aria-label="Clear" *ngIf="searchKey">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        </mat-form-field>
+                    </div>
+                    <div class="mat-elevation-z8">
+                        <table mat-table [dataSource]="dataSource" class="full-width-table" aria-label="Elements">
+                            <!-- station Code Column -->
+                            <ng-container matColumnDef="id">
+                              <th mat-header-cell *matHeaderCellDef>Warehouse ID</th>
+                              <td mat-cell *matCellDef="let row">{{row.id}}</td>
+                          </ng-container>
+                            <ng-container matColumnDef="region">
+                                <th mat-header-cell *matHeaderCellDef>Region</th>
+                                <td mat-cell *matCellDef="let row">{{row.region}}</td>
+                            </ng-container>
+                            <ng-container matColumnDef="province">
+                                <th mat-header-cell *matHeaderCellDef>Province</th>
+                                <td mat-cell *matCellDef="let row">{{row.province}}</td>
+                            </ng-container>
+                            <ng-container matColumnDef="warehouseName">
+                                <th mat-header-cell *matHeaderCellDef>WareHouse Name</th>
+                                <td mat-cell *matCellDef="let row">{{row.warehouseName}}</td>
+                            </ng-container>
+
+
+                            <!-- Actio Column -->
+                            <ng-container matColumnDef="actions">
+                                <th mat-header-cell *matHeaderCellDef></th>
+                                <td mat-cell *matCellDef="let row" align="right">
+                                    <button mat-icon-button mat-mini-fab color="warn" (click)="deleteWarehouse(row.id)" title="Delete warehouseName" aria-label="Delete Warehouse">
+                                    <mat-icon>delete</mat-icon>
+                                </button> &nbsp;&nbsp;
+                                    <button mat-icon-button mat-mini-fab color="primary" (click)="editWarehouse()" title="Edit warehouse" aria-label="Edit warehouse">
+                                    <mat-icon>edit</mat-icon>
+                                </button> &nbsp;&nbsp;
+
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="loading">
+                                <td mat-footer-cell *matFooterCellDef colspan="5">
+                                    loading data...
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="noData">
+                                <td mat-footer-cell *matFooterCellDef colspan="5">
+                                    No Data.
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            <tr mat-footer-row *matFooterRowDef="['loading']" [ngClass]="{'hide':  dataSource!=null}"></tr>
+                            <tr mat-footer-row *matFooterRowDef="['noData']" [ngClass]="{'hide': !(dataSource!=null && dataSource.data.length ==0)}"></tr>
+                        </table>
+
+                        <mat-paginator #paginator [length]="dataSource?.data.length" [pageIndex]="0" [pageSize]="10" [pageSizeOptions]="[10,25, 50, 100, 250]">
+                        </mat-paginator>
+                    </div>
+
+                </mat-card-content>
+            </mat-tab>
+            <mat-tab label="Stock Management">
+                <mat-card-header fxLayout="row" fxLayoutAlign="space-between">
+                    <div fxFlex="50%" fxLayoutAlign="end center">
+                      <button mat-icon-button mat-raised-button (click)="addStock()" color="primary" title="Add new Stock" aria-label="Add Stock">
+                            <mat-icon>add_box</mat-icon>
+                        </button>
+                    </div>
+
+                </mat-card-header>
+                <mat-card-content>
+                    <!-- Material table -->
+                    <div fxLayout="row">
+                        <!-- <mat-form-field fxFlex="100%">
+                            <mat-label>Filter Stock</mat-label>
+                            <input matInput [(ngModel)]="searchKey"  placeholder="Filter Stock" autocomplete="off">
+                            <button mat-button matSuffix mat-icon-button aria-label="Clear" *ngIf="searchKey" >
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        </mat-form-field> -->
+                    </div>
+                    <div class="mat-elevation-z8">
+                        <!-- <table mat-table class="full-width-table" aria-label="Elements">
+
+                            <ng-container matColumnDef="roleName">
+                                <th mat-header-cell *matHeaderCellDef>Stock</th>
+                                <td mat-cell *matCellDef="let row2">{{row2.roleName}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="actions">
+                                <th mat-header-cell *matHeaderCellDef></th>
+                                <td mat-cell *matCellDef="let row" align="right">
+
+                                    <button mat-icon-button mat-mini-fab color="primary"  title="Add Stock" aria-label="Add Stock">
+                                    <mat-icon>library_add</mat-icon>
+                                </button>
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="loading">
+                                <td mat-footer-cell *matFooterCellDef colspan="5">
+                                    loading data...
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="noData">
+                                <td mat-footer-cell *matFooterCellDef colspan="5">
+                                    No Data.
+                                </td>
+                            </ng-container>
+
+
+
+
+                        </table>
+
+                        <mat-paginator #paginator [length]="dataSource?.data.length" [pageIndex]="0" [pageSize]="10" [pageSizeOptions]="[10,25, 50, 100, 250]">
+                        </mat-paginator> -->
+                    </div>
+
+                </mat-card-content>
+            </mat-tab>
+        </mat-tab-group>
+
+    </mat-card>
+</div>
