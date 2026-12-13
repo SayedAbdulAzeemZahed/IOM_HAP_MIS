@@ -1,0 +1,14 @@
+# Database backups
+*.bak
+
+# .NET build artifacts (WebApi)
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Angular / Node artifacts (HAP-SPA)
+node_modules/
+dist/
+.angular/
